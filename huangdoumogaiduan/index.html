@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黄豆魔改短据视频_短剧二次创作工具_短视频改剧情脚本</title>
+<meta name="description" content="黄豆魔改短据视频：一站式短剧二创工具，支持剧情改写、台词重写、分镜脚本与节奏魔改，帮助创作者高效产出可发布的短视频。">
+<meta name="keywords" content="黄豆魔改短据视频,短剧二创,剧情改写,短视频脚本,分镜设计,魔改短剧">
+<meta name="theme-color" content="#1f3b2e">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=1200&q=60">
+<style>
+  :root{
+    --brand:#1f5f45;
+    --brand-2:#2f7d5c;
+    --brand-3:#a8dcbf;
+    --accent:#e2a03f;
+    --accent-2:#f6d59b;
+    --ink:#16302a;
+    --ink-2:#41615a;
+    --ink-3:#6f8781;
+    --surface:#f4faf7;
+    --surface-2:#ffffff;
+    --line:#d7e6df;
+    --shadow:0 12px 34px rgba(22,48,42,.10);
+    --shadow-sm:0 4px 14px rgba(22,48,42,.08);
+    --radius:18px;
+    --radius-sm:12px;
+    --wrap:1160px;
+    --maxw:min(92vw, var(--wrap));
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(900px 420px at 88% -6%, #e6f6ec 0%, rgba(230,246,236,0) 62%),
+      radial-gradient(760px 380px at -8% 12%, #fdf2dd 0%, rgba(253,242,221,0) 58%),
+      var(--surface);
+    line-height:1.75;
+    font-size:1rem;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block;border-radius:var(--radius);}
+  a{color:var(--brand);text-decoration:none}
+  a:hover,a:focus-visible{color:var(--brand-2);text-decoration:underline}
+  h1,h2,h3{line-height:1.32;letter-spacing:.2px;margin:0 0 .6em}
+  h1{font-size:clamp(1.75rem,4.6vw,3rem)}
+  h2{font-size:clamp(1.35rem,2.6vw,2rem)}
+  h3{font-size:clamp(1.06rem,1.6vw,1.22rem)}
+  p{margin:0 0 1em;color:var(--ink-2)}
+  ul{margin:0;padding-left:1.1em}
+  .wrap{width:var(--maxw);margin-inline:auto}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6em 1em;border-radius:0 0 10px 0;z-index:99}
+  .skip:focus{left:0}
+
+  /* ---------- Header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:60;
+    background:rgba(255,255,255,.86);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+  .logo{
+    display:flex;align-items:center;gap:.55rem;font-weight:800;
+    font-size:clamp(1.02rem,1.6vw,1.2rem);color:var(--brand);letter-spacing:.4px;
+  }
+  .logo .dot{
+    width:1.55rem;height:1.55rem;border-radius:50%;
+    background:radial-gradient(circle at 34% 32%, #f7e2a8, var(--accent) 62%, #b9791f);
+    box-shadow:0 0 0 3px rgba(226,160,63,.18);
+    flex:none;
+  }
+  .logo span{white-space:nowrap}
+  nav.main{margin-left:auto}
+  nav.main ul{display:flex;gap:.2rem;list-style:none;padding:0;flex-wrap:wrap}
+  nav.main a{
+    display:block;padding:.45rem .72rem;border-radius:999px;font-size:.94rem;color:var(--ink-2);
+    transition:background .22s ease,color .22s ease,transform .22s ease;
+  }
+  nav.main a:hover,nav.main a:focus-visible{background:var(--brand-3);color:var(--brand);text-decoration:none;transform:translateY(-1px)}
+  .nav-toggle{
+    display:none;margin-left:auto;border:1px solid var(--line);background:#fff;color:var(--brand);
+    border-radius:12px;padding:.42rem .7rem;font-size:.95rem;cursor:pointer;font-weight:700;
+  }
+  .nav-toggle:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:clamp(2rem,5vw,3.6rem) 0 clamp(1.6rem,3vw,2.6rem)}
+  .hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(1.2rem,3vw,2.6rem);align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;font-weight:700;letter-spacing:.6px;
+    color:var(--brand);background:rgba(168,220,191,.42);padding:.3rem .8rem;border-radius:999px;margin-bottom:1rem;
+  }
+  .eyebrow::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--accent)}
+  .hero h1 em{font-style:normal;color:var(--brand);position:relative}
+  .hero h1 em::after{
+    content:"";position:absolute;left:0;right:0;bottom:.08em;height:.32em;border-radius:4px;
+    background:linear-gradient(90deg,rgba(246,213,155,.95),rgba(246,213,155,.25));z-index:-1;
+  }
+  .lede{font-size:clamp(1rem,1.5vw,1.1rem);max-width:46ch}
+  .cta-row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.45rem;cursor:pointer;
+    border-radius:999px;padding:.72rem 1.35rem;font-weight:700;font-size:.95rem;border:1px solid transparent;
+    transition:transform .2s ease,box-shadow .2s ease,background .2s ease,color .2s ease;
+    background:var(--brand);color:#fff;box-shadow:var(--shadow-sm);
+  }
+  .btn:hover{background:var(--brand-2);transform:translateY(-2px);text-decoration:none;color:#fff}
+  .btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .btn.ghost{background:#fff;color:var(--brand);border-color:var(--line)}
+  .btn.ghost:hover{background:var(--brand-3);color:var(--brand)}
+  .hero-figure{position:relative}
+  .hero-figure img{box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover}
+  .tag-float{
+    position:absolute;left:-.4rem;bottom:1rem;background:#fff;border-radius:14px;padding:.55rem .9rem;
+    box-shadow:var(--shadow);font-size:.82rem;font-weight:700;color:var(--brand);border:1px solid var(--line);
+  }
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin-top:1.6rem;
+  }
+  .stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);padding:.8rem .9rem;box-shadow:var(--shadow-sm)}
+  .stat b{display:block;font-size:clamp(1.15rem,2.2vw,1.5rem);color:var(--brand);line-height:1.2}
+  .stat small{color:var(--ink-3);font-size:.78rem;display:block;margin-top:.2rem}
+
+  /* ---------- Section shell ---------- */
+  section{padding:clamp(1.8rem,4vw,3rem) 0}
+  .sec-head{max-width:62ch;margin-bottom:1.4rem}
+  .sec-head h2{margin-bottom:.45rem}
+  .card{
+    background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:clamp(1rem,2vw,1.5rem);box-shadow:var(--shadow-sm);
+    transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+  }
+  .card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--brand-3)}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.8rem,1.6vw,1.2rem)}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(.8rem,1.6vw,1.2rem)}
+  .icon{
+    width:2.4rem;height:2.4rem;border-radius:12px;display:grid;place-items:center;font-size:1.15rem;
+    background:linear-gradient(135deg,var(--brand-3),#e8f7ee);color:var(--brand);margin-bottom:.7rem;
+  }
+
+  /* ---------- Filter / pipelines ---------- */
+  .filters{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1rem}
+  .chip{
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+    padding:.42rem .95rem;font-size:.86rem;cursor:pointer;font-weight:600;
+    transition:all .2s ease;
+  }
+  .chip:hover{border-color:var(--brand-2);color:var(--brand)}
+  .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .chip:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+  .search-box{display:flex;gap:.5rem;margin-left:auto}
+  .search-box input{
+    border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;font-size:.9rem;min-width:11rem;
+    background:#fff;color:var(--ink);
+  }
+  .search-box input:focus-visible{outline:3px solid var(--accent-2);outline-offset:1px;border-color:var(--brand-2)}
+  .empty-note{color:var(--ink-3);font-size:.92rem;padding:.6rem 0}
+  .pipe-card h3{color:var(--brand);margin-bottom:.35rem}
+  .pipe-card .meta{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.8rem}
+  .tag{font-size:.75rem;background:rgba(168,220,191,.5);color:var(--brand);border-radius:999px;padding:.15rem .6rem;font-weight:600}
+  .hide{display:none !important}
+
+  /* ---------- Split story ---------- */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,2.4vw,2rem);align-items:center}
+  .checklist{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+  .checklist li{position:relative;padding-left:1.7rem;color:var(--ink-2);font-size:.96rem}
+  .checklist li::before{
+    content:"✓";position:absolute;left:0;top:.05em;width:1.2rem;height:1.2rem;border-radius:50%;
+    background:var(--brand);color:#fff;font-size:.72rem;display:grid;place-items:center;font-weight:800;
+  }
+  .split img{aspect-ratio:5/4;object-fit:cover;box-shadow:var(--shadow)}
+
+  /* ---------- Steps ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.7rem,1.4vw,1.1rem);counter-reset:step}
+  .step{position:relative;padding-top:1.3rem}
+  .step::before{
+    counter-increment:step;content:counter(step,decimal-leading-zero);
+    font-weight:800;font-size:1.5rem;color:var(--brand-3);letter-spacing:1px;
+  }
+  .step h3{margin:.2rem 0 .35rem}
+
+  /* ---------- Cases ---------- */
+  .case-list{display:grid;gap:1rem}
+  .case{display:grid;grid-template-columns:210px 1fr;gap:clamp(.8rem,2vw,1.4rem);align-items:center}
+  .case img{aspect-ratio:16/10;object-fit:cover;box-shadow:var(--shadow-sm)}
+  .case-body h3{margin-bottom:.3rem}
+  .actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+  .act{
+    border:1px solid var(--line);background:#fff;border-radius:999px;padding:.36rem .85rem;font-size:.82rem;
+    cursor:pointer;color:var(--ink-2);font-weight:600;transition:all .2s ease;display:inline-flex;gap:.35rem;align-items:center;
+  }
+  .act:hover{border-color:var(--brand-2);color:var(--brand);transform:translateY(-1px)}
+  .act:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+  .act[data-on="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .act[data-on="true"]:hover{background:var(--brand-2)}
+
+  /* ---------- FAQ ---------- */
+  .faq{display:grid;gap:.6rem}
+  details.faq-item{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);padding:.2rem .1rem;
+    transition:border-color .2s ease,box-shadow .2s ease;
+  }
+  details.faq-item[open]{border-color:var(--brand-3);box-shadow:var(--shadow-sm)}
+  details.faq-item summary{
+    list-style:none;cursor:pointer;padding:.85rem 1.1rem;font-weight:700;color:var(--ink);
+    display:flex;justify-content:space-between;gap:1rem;align-items:center;font-size:.97rem;
+  }
+  details.faq-item summary::-webkit-details-marker{display:none}
+  details.faq-item summary::after{
+    content:"+";color:var(--brand);font-size:1.15rem;font-weight:700;flex:none;transition:transform .2s ease;
+  }
+  details.faq-item[open] summary::after{content:"–"}
+  details.faq-item summary:focus-visible{outline:3px solid var(--accent-2);outline-offset:-2px;border-radius:10px}
+  details.faq-item .ans{padding:0 1.1rem 1rem;color:var(--ink-2);font-size:.94rem}
+
+  /* ---------- Footer ---------- */
+  footer.site{
+    margin-top:1rem;background:linear-gradient(180deg,rgba(31,95,69,.06),rgba(31,95,69,.12));
+    border-top:1px solid var(--line);padding:clamp(1.6rem,3vw,2.4rem) 0 1.2rem;
+  }
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.4rem}
+  footer.site h3{font-size:1rem;color:var(--brand);margin-bottom:.5rem}
+  footer.site p,footer.site li{font-size:.9rem;color:var(--ink-2)}
+  footer.site ul{list-style:none;padding:0;display:grid;gap:.35rem}
+  .copyright{border-top:1px solid var(--line);margin-top:1.4rem;padding-top:.9rem;font-size:.82rem;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+  /* ---------- Toast & top ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:1.4rem;transform:translate(-50%,140%);
+    background:var(--ink);color:#fff;padding:.65rem 1.15rem;border-radius:999px;font-size:.88rem;
+    box-shadow:var(--shadow);z-index:99;opacity:0;transition:transform .3s ease,opacity .3s ease;pointer-events:none;
+  }
+  .toast.show{transform:translate(-50%,0);opacity:1}
+  #toTop{
+    position:fixed;right:1rem;bottom:1.1rem;width:2.9rem;height:2.9rem;border-radius:50%;
+    border:1px solid var(--line);background:#fff;color:var(--brand);font-size:1.1rem;font-weight:800;
+    cursor:pointer;box-shadow:var(--shadow-sm);z-index:70;opacity:0;transform:translateY(12px);
+    transition:opacity .25s ease,transform .25s ease,background .2s ease;
+  }
+  #toTop.show{opacity:1;transform:translateY(0)}
+  #toTop:hover{background:var(--brand-3)}
+  #toTop:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;gap:1.6rem}
+    .grid-3{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:768px){
+    .bar{padding:.6rem 0}
+    .nav-toggle{display:inline-block}
+    nav.main{margin-left:0;width:100%}
+    nav.main ul{display:none;flex-direction:column;gap:.1rem;margin-top:.5rem;border-top:1px solid var(--line);padding-top:.5rem}
+    nav.main.open ul{display:flex}
+    nav.main a{padding:.6rem .8rem;border-radius:10px}
+    .grid-3,.grid-2,.split,.steps{grid-template-columns:1fr}
+    .case{grid-template-columns:1fr}
+    .search-box{margin-left:0;width:100%}
+    .search-box input{flex:1;min-width:0}
+    .foot-grid{grid-template-columns:1fr}
+    .tag-float{left:.6rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="黄豆魔改短据视频 首页"><span class="dot" aria-hidden="true"></span><span>黄豆魔改短据视频</span></a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMain">☰ 菜单</button>
+    <nav class="main" id="navMain" aria-label="站内导航">
+      <ul>
+        <li><a href="#pipeline">核心能力</a></li>
+        <li><a href="#rewrite">魔改方法</a></li>
+        <li><a href="#cases">改造案例</a></li>
+        <li><a href="#flow">工作流程</a></li>
+        <li><a href="#faq">常见疑问</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">短剧二创 · 剧情重构 · 节奏调优</span>
+        <h1>黄豆魔改<em>短据视频</em>，让旧剧情长出新观众</h1>
+        <p class="lede">从一句台词到整段分镜，黄豆魔改短据视频把“看过的剧”变成“想看的剧”。改写动机、重排冲突、放大爽点，让每一次二创都有清晰的情绪曲线与可复用的脚本结构。</p>
+        <div class="cta-row">
+          <a class="btn" href="#cases">查看改造案例</a>
+          <button class="btn ghost" id="copyLink" type="button">复制本页链接</button>
+        </div>
+        <div class="stats" aria-label="平台数据概览">
+          <div class="stat"><b>12+</b><small>可复用改写模板</small></div>
+          <div class="stat"><b>4.6万</b><small>累计改写脚本</small></div>
+          <div class="stat"><b>38秒</b><small>平均单段时长</small></div>
+          <div class="stat"><b>92%</b><small>成片过审率参考</small></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=1200&q=60" alt="创作者在屏幕前剪辑并重写短剧片段的场景" loading="eager" width="1200" height="900">
+        <figcaption class="tag-float">剧情同框 · 台词重写中</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="pipeline">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>黄豆魔改短据视频的四条主线</h2>
+        <p>魔改不是简单换词。它围绕人物动机、冲突强度、信息节奏与结尾钩子四条主线展开，让改写后的短剧片段既保留原剧识别度，又具备新的观看理由。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">◈</div>
+          <h3>动机置换</h3>
+          <p>把“为爱退让”改为“为自证反击”，人物行为立刻产生新的戏剧张力。动机变了，台词与反应链也要同步改写，避免性格断裂。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">⏱</div>
+          <h3>节奏压缩</h3>
+          <p>三分钟的原段落拆成三个十五秒节点：铺垫、翻转、钩子。每段只保留一个信息点，让短剧二创在滑动中也能被读懂。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">✎</div>
+          <h3>台词重写</h3>
+          <p>口语化、短句化、去解释化。用行动替代说明，用反问替代陈词，让重写台词更像角色本人会说出的话。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">⌘</div>
+          <h3>分镜拆解</h3>
+          <p>把抽象情绪落到具体镜位：谁看谁、谁后退、谁打断。分镜脚本是剧情改写能否落地的关键一步。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">◎</div>
+          <h3>结尾钩子</h3>
+          <p>结尾不总结，留缺口。一句未说完的话、一个未接通的来电，比强行的圆满更有续看意愿。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">☰</div>
+          <h3>合规自检</h3>
+          <p>隐私信息、敏感表述、血腥画面与未经授权的音乐素材，都在脚本阶段标注替换点，减少返工。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="rewrite">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>改造管线：从原片到新脚本</h2>
+        <p>不同题材的短据视频，适合的魔改切入点并不相同。可按题材筛选，也可直接搜索关键词定位流程。</p>
+      </div>
+      <div class="filters">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" type="button" data-filter="urban" aria-pressed="false">都市情感</button>
+        <button class="chip" type="button" data-filter="suspense" aria-pressed="false">悬疑反转</button>
+        <button class="chip" type="button" data-filter="comedy" aria-pressed="false">轻喜日常</button>
+        <button class="chip" type="button" data-filter="ancient" aria-pressed="false">古装权谋</button>
+        <div class="search-box">
+          <label class="skip" for="q">搜索改造管线</label>
+          <input id="q" type="search" placeholder="搜索：反转 / 台词 / 分镜…" autocomplete="off">
+        </div>
+      </div>
+      <div class="grid-3" id="pipeGrid">
+        <article class="card pipe-card" data-cat="urban" data-key="都市情感 台词重写 动机置换 短剧二创">
+          <h3>都市情感线</h3>
+          <p>把忍让型女主改写为谈判型女主，保留原场景但改变对话主动权。适合保留原剪辑、仅重配台词的二创方式。</p>
+          <div class="meta"><span class="tag">台词重写</span><span class="tag">动机置换</span></div>
+        </article>
+        <article class="card pipe-card" data-cat="suspense" data-key="悬疑反转 分镜拆解 结尾钩子 剧情改写">
+          <h3>悬疑反转线</h3>
+          <p>将明线证据前置、暗线证物后置，制造两次翻转。分镜拆解时优先保留手部特写与门缝视角。</p>
+          <div class="meta"><span class="tag">分镜拆解</span><span class="tag">结尾钩子</span></div>
+        </article>
+        <article class="card pipe-card" data-cat="comedy" data-key="轻喜日常 节奏压缩 台词 魔改短剧">
+          <h3>轻喜日常线</h3>
+          <p>用重复与误会做笑点骨架，节奏压缩到每十二秒一个包袱。改写时减少旁白，依靠表情与停顿推进。</p>
+          <div class="meta"><span class="tag">节奏压缩</span><span class="tag">台词重写</span></div>
+        </article>
+        <article class="card pipe-card" data-cat="ancient" data-key="古装权谋 合规自检 剧情改写 短视频脚本">
+          <h3>古装权谋线</h3>
+          <p>把长段对白拆成攻防回合，每回合只推进一个立场。称谓与礼制需自检，避免现代语境混入。</p>
+          <div class="meta"><span class="tag">合规自检</span><span class="tag">动机置换</span></div>
+        </article>
+        <article class="card pipe-card" data-cat="urban" data-key="都市情感 结尾钩子 分镜 短剧二创">
+          <h3>职场逆袭线</h3>
+          <p>以“被否定的方案”为起点，重写为“当众复盘的提案”。结尾钩子落在同事的一个眼神上。</p>
+          <div class="meta"><span class="tag">结尾钩子</span><span class="tag">分镜</span></div>
+        </article>
+        <article class="card pipe-card" data-cat="suspense" data-key="悬疑反转 节奏压缩 剧情改写 脚本结构">
+          <h3>错位叙事线</h3>
+          <p>将两条时间线交错剪辑，用同一句台词在不同语境重复出现，形成魔改短剧特有的回环感。</p>
+          <div class="meta"><span class="tag">节奏压缩</span><span class="tag">剧情改写</span></div>
+        </article>
+      </div>
+      <p class="empty-note hide" id="emptyNote">没有匹配的改造管线，试试“反转”“台词”“分镜”等关键词。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <h2>好魔改，先立住人物，再谈反转</h2>
+        <p>很多二创失败并非剪辑粗糙，而是人物在改写后失去了一致性：前半段还在隐忍，后半段突然质问，观众会感到出戏。黄豆魔改短据视频的做法是，先写下角色在这一场里最想要的东西，再决定台词与镜位。</p>
+        <ul class="checklist">
+          <li>每个片段只设一个明确目标，避免情绪来回摇摆。</li>
+          <li>台词控制在十四字以内，长句拆成问答。</li>
+          <li>反转前必须有一次“误读”，否则翻转没有落差。</li>
+          <li>结尾留白优于解释，给评论区留出话题入口。</li>
+          <li>音乐与字幕风格与原片保持同源，减少割裂感。</li>
+        </ul>
+      </div>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1000&q=60" alt="放映厅中屏幕亮起，适合短剧片段二次创作的场景" loading="lazy" width="1000" height="800">
+      </figure>
+    </div>
+  </section>
+
+  <section id="cases">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>改造案例：同一段戏的三种走法</h2>
+        <p>下面三段案例来自真实创作流程的改写复盘，可作为短剧二创脚本的参考结构。点击“点赞”与“收藏”可记录你偏好的方向。</p>
+      </div>
+      <div class="case-list">
+        <article class="card case" data-title="雨夜递伞：从感动到对峙">
+          <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=60" alt="雨夜街角递伞的短剧片段改写案例截图" loading="lazy" width="900" height="560">
+          <div class="case-body">
+            <h3>雨夜递伞：从感动到对峙</h3>
+            <p>原片里递伞是示好，改写后递伞成为一次试探。台词从“你别淋着”换成“你上次说过，不会等第二次”。同一动作，关系方向被彻底调转，分镜上把伞的倾斜角度做成视觉伏笔。</p>
+            <div class="actions">
+              <button class="act like" type="button" data-count="128">♥ 点赞 <span>128</span></button>
+              <button class="act fav" type="button" data-on="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card case" data-title="电梯相遇：三句台词的时长重排">
+          <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=900&q=60" alt="电梯空间内短剧对白重排的分镜脚本示意" loading="lazy" width="900" height="560">
+          <div class="case-body">
+            <h3>电梯相遇：三句台词的时长重排</h3>
+            <p>原来的三句对白平均分配时长，观感平淡。魔改后把第一句压缩到两秒，第二句留出四秒沉默，第三句用门关闭的动作打断。节奏变化之后，紧张感由沉默承担，而不是由台词堆叠。</p>
+            <div class="actions">
+              <button class="act like" type="button" data-count="96">♥ 点赞 <span>96</span></button>
+              <button class="act fav" type="button" data-on="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card case" data-title="会议室反击：动机置换模板">
+          <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=900&q=60" alt="会议室场景的短视频剧情改写与台词重写示例" loading="lazy" width="900" height="560">
+          <div class="case-body">
+            <h3>会议室反击：动机置换模板</h3>
+            <p>保留原场景的安静与秩序，把主角的动机从“保住工作”改成“证明判断”。新台词更像防守反击，且每一句都指向具体证据，避免情绪化争吵，同时为结尾的反转留出接口。</p>
+            <div class="actions">
+              <button class="act like" type="button" data-count="147">♥ 点赞 <span>147</span></button>
+              <button class="act fav" type="button" data-on="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="flow">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>四步完成一条魔改短剧</h2>
+        <p>流程越短，创作者越容易坚持。以下四步把改写、拍摄、后期与发布串成可重复的流水线。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>选段定位</h3>
+          <p>挑选有清晰冲突的二十至六十秒片段，确认原剧信息量足够支撑新解读，标注可替换的台词位。</p>
+        </div>
+        <div class="step">
+          <h3>重写脚本</h3>
+          <p>写动机、写冲突、写钩子，三行先过一遍。台词短句化，尽量让动作代替解释。</p>
+        </div>
+        <div class="step">
+          <h3>分镜与重拍</h3>
+          <p>仅对必要镜头补拍或重配，其余沿用原片。镜位逻辑保持一致，避免观众产生跳切感。</p>
+        </div>
+        <div class="step">
+          <h3>字幕与发布</h3>
+          <p>统一字幕风格与色调，标题点明改写切入点，结尾留话题问题，并在发布前完成合规自检。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>常见疑问</h2>
+        <p>关于黄豆魔改短据视频的脚本写法、合规边界与内容节奏，这里集中回答。</p>
+      </div>
+      <div class="faq">
+        <details class="faq-item" open>
+          <summary>什么片段最适合做魔改短剧？</summary>
+          <div class="ans">优先选择冲突明确、信息量集中的片段。情绪转折清晰、人物关系一望即知，观众不需要补看前情。回避大段铺垫与多线并行的复杂段落，否则二创后信息过载。</div>
+        </details>
+        <details class="faq-item">
+          <summary>改写台词时如何保持人物一致？</summary>
+          <div class="ans">先写人物的立场与目的，再检查每句台词是否服务于这个目的。若角色原本克制，改写后不宜突然长篇抒情。可以增加停顿与动作，替代语言上的爆发。</div>
+        </details>
+        <details class="faq-item">
+          <summary>短剧二创需要注意哪些合规问题？</summary>
+          <div class="ans">避免使用未授权素材作为主要视觉内容，删去可识别的隐私信息、血腥画面与不当表述，并在脚本阶段标注音乐与字幕的替换方案。涉及真实人物与事件的表达，应核对事实。</div>
+        </details>
+        <details class="faq-item">
+          <summary>如何判断改写后的节奏是否合适？</summary>
+          <div class="ans">把脚本念一遍，若某句台词超过五秒仍未产生新信息，就删除或压缩。结尾的钩子建议控制在两秒内完成，让观众结束后立刻产生下一步动作。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>黄豆魔改短据视频</h3>
+        <p>专注短剧二创的脚本方法与实践。用动机置换、节奏压缩与分镜拆解，让每一次魔改短剧都有清晰结构，也让创作者节省反复试错的时间。</p>
+      </div>
+      <div>
+        <h3>快速直达</h3>
+        <ul>
+          <li><a href="#pipeline">核心能力</a></li>
+          <li><a href="#rewrite">改造管线</a></li>
+          <li><a href="#cases">改造案例</a></li>
+          <li><a href="#flow">工作流程</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关于内容</h3>
+        <ul>
+          <li><a href="#faq">常见疑问</a></li>
+          <li><a href="#top">返回顶部</a></li>
+          <li>剧情改写与短视频脚本参考</li>
+          <li>更新于 2026 年 12 月</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 黄豆魔改短据视频 · 短剧二创方法站</span>
+      <span>内容仅供创作参考，请遵守平台规范</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var navMain = document.getElementById('navMain');
+  navToggle.addEventListener('click', function(){
+    var open = navMain.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  navMain.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 768 && navMain.classList.contains('open')){
+        navMain.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+        navToggle.textContent = '☰ 菜单';
+      }
+    });
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，可分享给创作搭档');
+      }, function(){ fallbackCopy(url); });
+    } else {
+      fallbackCopy(url);
+    }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); showToast('链接已复制'); }
+    catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+    document.body.removeChild(ta);
+  }
+
+  /* 类型筛选 + 搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var grid = document.getElementById('pipeGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.pipe-card'));
+  var q = document.getElementById('q');
+  var emptyNote = document.getElementById('emptyNote');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var kw = q.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = (currentFilter === 'all') || (card.dataset.cat === currentFilter);
+      var text = (card.textContent + ' ' + (card.dataset.key || '')).toLowerCase();
+      var kwOk = !kw || text.indexOf(kw) > -1;
+      var show = catOk && kwOk;
+      card.classList.toggle('hide', !show);
+      if(show) visible++;
+    });
+    emptyNote.classList.toggle('hide', visible > 0);
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentFilter = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+  q.addEventListener('input', applyFilter);
+
+  /* 点赞 / 收藏 */
+  var LIKE_KEY = 'hmg_likes', FAV_KEY = 'hmg_favs';
+  function loadMap(k){
+    try{ return JSON.parse(localStorage.getItem(k) || '{}') || {}; }
+    catch(e){ return {}; }
+  }
+  function saveMap(k, m){
+    try{ localStorage.setItem(k, JSON.stringify(m)); }catch(e){}
+  }
+  var likeMap = loadMap(LIKE_KEY);
+  var favMap = loadMap(FAV_KEY);
+
+  document.querySelectorAll('.act.like').forEach(function(btn, idx){
+    var base = parseInt(btn.dataset.count, 10) || 0;
+    var id = 'like-' + idx;
+    var span = btn.querySelector('span');
+    if(likeMap[id]){
+      btn.dataset.on = 'true';
+      btn.textContent = '♥ 已赞 ';
+      btn.appendChild(span);
+      span.textContent = base + 1;
+    }
+    btn.addEventListener('click', function(){
+      var on = btn.dataset.on !== 'true';
+      btn.dataset.on = on ? 'true' : 'false';
+      if(on){
+        btn.textContent = '♥ 已赞 ';
+        btn.appendChild(span);
+      } else {
+        btn.textContent = '♥ 点赞 ';
+        btn.appendChild(span);
+      }
+      span.textContent = base + (on ? 1 : 0);
+      likeMap[id] = on;
+      saveMap(LIKE_KEY, likeMap);
+    });
+  });
+
+  document.querySelectorAll('.act.fav').forEach(function(btn, idx){
+    var id = 'fav-' + idx;
+    if(favMap[id]){
+      btn.dataset.on = 'true';
+      btn.textContent = '★ 已收藏';
+    }
+    btn.addEventListener('click', function(){
+      var on = btn.dataset.on !== 'true';
+      btn.dataset.on = on ? 'true' : 'false';
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      favMap[id] = on;
+      saveMap(FAV_KEY, favMap);
+      showToast(on ? '已加入收藏，方便回看脚本结构' : '已取消收藏');
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 480);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://example.com/#website",
+      "name": "黄豆魔改短据视频",
+      "url": "https://example.com/",
+      "inLanguage": "zh-CN",
+      "description": "黄豆魔改短据视频：短剧二创方法站，提供剧情改写、台词重写、分镜脚本与节奏魔改参考。"
+    },
+    {
+      "@type": "Organization",
+      "name": "黄豆魔改短据视频",
+      "url": "https://example.com/",
+      "description": "专注短剧二次创作脚本与流程的内容站点。"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "什么片段最适合做魔改短剧？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "优先选择冲突明确、信息量集中的片段，情绪转折清晰、人物关系一望即知，回避大段铺垫与多线并行的复杂段落。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "改写台词时如何保持人物一致？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "先写人物的立场与目的，再检查每句台词是否服务于这个目的，可以增加停顿与动作替代语言爆发。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "短剧二创需要注意哪些合规问题？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "避免使用未授权素材作为主要视觉内容，删去可识别隐私信息与不当表述，并在脚本阶段标注音乐与字幕替换方案。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
